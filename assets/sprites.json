@@ -23,6 +23,27 @@
         ]
       }
     },
+      "laylo": {
+      "sprite": "assets/sprites/laylo.png",
+      "emoji": "🧔",
+      "type": "bot",
+      "displayName": "Laylo",
+      "hatStyle": "hat",
+      "dialogue": {
+        "enter": "Laylo na mesa. Sem firulas.",
+        "raise": "Aposto.",
+        "fold": "Fora.",
+        "call": "Page.",
+        "win": "Limpinho.",
+        "lose": "Próxima.",
+        "taunt": [
+          "Limpinho. Sem firulas.",
+          "Era previsível.",
+          "Pega o troco e respira.",
+          "Sem choro. É só carta."
+        ]
+      }
+    },
     "vinny": {
       "sprite": "assets/sprites/big.png",
       "emoji": "🎩",
@@ -65,14 +86,56 @@
         ]
       }
     },
-    "tony": {
+    "collins": {
+      "sprite": "assets/sprites/collins.png",
+      "emoji": "👨",
+      "type": "bot",
+      "displayName": "Collins",
+      "hatStyle": "hat",
+      "dialogue": {
+        "enter": "Collins chegou.",
+        "raise": "Vamos lá.",
+        "fold": "Sai dessa.",
+        "call": "Pago.",
+        "win": "Hehe.",
+        "lose": "Tava perto.",
+        "taunt": [
+          "Hehe. Sentiu?",
+          "Pagou pra ver. Viu.",
+          "Calma que o river é traiçoeiro.",
+          "Foi bom, viu? Pra mim."
+        ]
+      }
+    },
+    "Goro": {
       "sprite": "assets/sprites/majima.png",
       "emoji": "",
       "type": "bot",
-      "displayName": "Tony",
+      "displayName": "Goro",
       "hatStyle": "",
       "dialogue": {
-        "enter": "Tony tá dentro.",
+        "enter": "Goro tá dentro.",
+        "raise": "Apertei.",
+        "fold": "Saio dessa.",
+        "call": "Vai.",
+        "win": "Pegou bem.",
+        "lose": "Vish.",
+        "taunt": [
+          "Pegou bem, hein.",
+          "Goro não brinca em serviço.",
+          "Da próxima, blefa com mais convicção.",
+          "Anota aí: respeita o Goro."
+        ]
+      }
+    },
+    "majima": {
+      "sprite": "assets/sprites/majin.png",
+      "emoji": "",
+      "type": "bot",
+      "displayName": "Majima",
+      "hatStyle": "",
+      "dialogue": {
+        "enter": "Goro tá dentro.",
         "raise": "Apertei.",
         "fold": "Saio dessa.",
         "call": "Vai.",
