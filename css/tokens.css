@@ -1,0 +1,40 @@
+:root {
+  --ink-0: #05160f;
+  --ink-1: #082015;
+  --ink-2: #0d2d1c;
+  --ink-3: #173e25;
+  --ink-4: #245231;
+  --ink-5: #3d6a3c;
+  --light-1: #eff8a3;
+  --light-2: #dce988;
+  --light-3: #c2d16b;
+  --light-4: #8fa34e;
+  --line: #d7e77f;
+  --soft: #9daf59;
+  --black: #030d09;
+
+  --suit-red: #e36b4f;
+
+  --unit: 8px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --font: "Courier New", "Lucida Console", Monaco, monospace;
+  --font-mono: var(--font);
+
+  --shadow-hard: 3px 3px 0 var(--black);
+  --shadow-soft: 2px 2px 0 var(--black);
+  --shadow-deep: 5px 5px 0 var(--black);
+  --shadow-inset-light: inset -5px -5px 0 rgba(0, 0, 0, 0.18);
+  --shadow-inset-dark: inset 5px 5px 0 rgba(0, 0, 0, 0.35);
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+
+  --transition-fast: 150ms ease-out;
+  --transition-medium: 250ms ease-out;
+  --transition-slow: 400ms ease-out;
+}

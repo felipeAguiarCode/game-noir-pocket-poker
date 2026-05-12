@@ -1,0 +1,170 @@
+.screen-hood {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.screen-hood__banner {
+  position: relative;
+  border: 3px solid var(--line);
+  background: linear-gradient(180deg, var(--ink-3), var(--ink-1));
+  padding: 16px 14px;
+  box-shadow: var(--shadow-hard);
+}
+
+.screen-hood__banner .corner { display: block; }
+
+.screen-hood__title {
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-shadow: 3px 3px 0 var(--black);
+  text-align: center;
+  color: var(--light-2);
+}
+
+.screen-hood__subtitle {
+  text-align: center;
+  font-size: 11px;
+  color: var(--light-3);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.screen-hood__section-title {
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--light-2);
+  text-shadow: 1px 1px 0 var(--black);
+  padding: 4px 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.screen-hood__section-title::before {
+  content: "♠";
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.hood-table-card {
+  position: relative;
+  border: 3px solid var(--line);
+  background: var(--ink-2);
+  padding: 12px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: center;
+  box-shadow: var(--shadow-hard);
+  min-height: 76px;
+}
+
+.hood-table-card__name {
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--light-1);
+  text-shadow: 1px 1px 0 var(--black);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hood-table-card__suit {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.hood-table-card__meta {
+  font-size: 11px;
+  color: var(--light-3);
+  margin-top: 4px;
+  letter-spacing: 0.5px;
+}
+
+.hood-table-card[data-locked="true"] {
+  opacity: 0.55;
+  filter: grayscale(0.5);
+}
+
+.hood-table-card__rival-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 8px;
+  font-size: 10px;
+  color: var(--ink-1);
+  background: var(--light-2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.hood-missions {
+  border: 3px solid var(--line);
+  background: var(--ink-1);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-hard);
+  position: relative;
+}
+
+.hood-missions .corner { display: block; }
+
+.hood-missions__title {
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--light-2);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hood-missions__title::before {
+  content: "✦";
+  color: var(--soft);
+}
+
+.hood-mission {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font-size: 12px;
+  padding: 6px 0;
+  border-top: 1px dashed var(--ink-4);
+  color: var(--light-2);
+}
+
+.hood-mission:first-of-type { border-top: 0; }
+
+.hood-mission__name {
+  font-family: var(--font);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.hood-mission__progress {
+  font-size: 11px;
+  color: var(--light-3);
+  margin-top: 2px;
+}
+
+.hood-mission[data-completed="true"] .hood-mission__name {
+  text-decoration: line-through;
+  color: var(--light-3);
+}

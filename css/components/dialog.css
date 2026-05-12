@@ -1,0 +1,138 @@
+.dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 16px 12px 10px;
+  border: 3px solid var(--ink-2);
+  background: var(--light-1);
+  color: var(--ink-1);
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  box-shadow:
+    inset 0 0 0 2px var(--light-3),
+    3px 3px 0 var(--black);
+  min-height: 70px;
+}
+
+.dialog__face {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--ink-2);
+  background: var(--ink-3);
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 0 2px var(--ink-4);
+}
+
+/* Legacy CSS-drawn face (fallback when no character is provided) */
+.dialog__face::before {
+  content: "";
+  position: absolute;
+  left: 22%;
+  top: 38%;
+  width: 56%;
+  height: 12%;
+  background: var(--soft);
+  border-radius: 4px;
+}
+
+.dialog__face--hat::after {
+  content: "";
+  position: absolute;
+  left: 28%;
+  top: 4%;
+  width: 44%;
+  height: 26%;
+  background: var(--ink-1);
+  border: 2px solid var(--line);
+  border-radius: 36% 36% 4% 4%;
+}
+
+.dialog__face--bald::before {
+  content: "• •";
+  background: none;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  left: 50%;
+  top: 32%;
+  transform: translateX(-50%);
+  color: var(--light-2);
+  font-weight: 900;
+  font-size: 12px;
+}
+
+/* Sprite/emoji asset layer (replaces CSS face when a character id is present) */
+.dialog__face--asset {
+  background: var(--ink-3);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.dialog__face--asset::before,
+.dialog__face--asset::after {
+  content: none;
+}
+
+.dialog__face-sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}
+
+.dialog__face-emoji {
+  font-size: 30px;
+  line-height: 1;
+  filter: grayscale(0.45) sepia(0.25) hue-rotate(50deg) saturate(0.85);
+  user-select: none;
+}
+
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 500;
+  padding-right: 14px;
+}
+
+.dialog__speaker {
+  font-family: var(--font);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--ink-2);
+}
+
+.dialog__text {
+  display: block;
+}
+
+.dialog__caret {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--ink-1);
+  animation: blink-border 800ms infinite;
+}
+
+.dialog--narrator {
+  grid-template-columns: 1fr;
+}
+
+.dialog--narrator .dialog__face,
+.dialog--narrator .dialog__caret {
+  display: none;
+}

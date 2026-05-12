@@ -1,0 +1,29 @@
+.progress {
+  position: relative;
+  height: 24px;
+  border: 3px solid var(--line);
+  background: var(--ink-2);
+  overflow: hidden;
+  font-family: var(--font);
+}
+
+.progress__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--ink-4), var(--light-3));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform var(--transition-medium);
+}
+
+.progress__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--light-1);
+  text-shadow: 1px 1px 0 var(--black);
+  letter-spacing: 1px;
+}

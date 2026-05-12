@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "fallbackEmoji": "",
+  "characters": {
+    "mike": {
+      "sprite": "assets/sprites/big.png",
+      "emoji": "🧔",
+      "type": "bot",
+      "displayName": "Mike",
+      "hatStyle": "hat",
+      "dialogue": {
+        "enter": "Mike na mesa. Sem firulas.",
+        "raise": "Aposto.",
+        "fold": "Fora.",
+        "call": "Page.",
+        "win": "Limpinho.",
+        "lose": "Próxima.",
+        "taunt": [
+          "Limpinho. Sem firulas.",
+          "Era previsível.",
+          "Pega o troco e respira.",
+          "Sem choro. É só carta."
+        ]
+      }
+    },
+    "vinny": {
+      "sprite": "assets/sprites/big.png",
+      "emoji": "🎩",
+      "type": "bot",
+      "displayName": "Vinny",
+      "hatStyle": "hat",
+      "dialogue": {
+        "enter": "Aqui ninguém fica rico. Só menos quebrado.",
+        "raise": "Vamos ver até aonde você tem coragem.",
+        "fold": "Hoje não, mocinho.",
+        "call": "Acompanho. Por enquanto.",
+        "win": "Eu disse. Sorte se ajeita.",
+        "lose": "Tá bom, garoto. Tá bom...",
+        "taunt": [
+          "Eu disse. Sorte se ajeita.",
+          "Aprende olhando, mocinho.",
+          "Da próxima, paga pra ver com mais juízo.",
+          "Tá levando aula, hein?"
+        ]
+      }
+    },
+    "lucas": {
+      "sprite": "assets/sprites/lucas.png",
+      "emoji": "👨",
+      "type": "bot",
+      "displayName": "Lucas",
+      "hatStyle": "hat",
+      "dialogue": {
+        "enter": "Lucas chegou.",
+        "raise": "Vamos lá.",
+        "fold": "Sai dessa.",
+        "call": "Pago.",
+        "win": "Hehe.",
+        "lose": "Tava perto.",
+        "taunt": [
+          "Hehe. Sentiu?",
+          "Pagou pra ver. Viu.",
+          "Calma que o river é traiçoeiro.",
+          "Foi bom, viu? Pra mim."
+        ]
+      }
+    },
+    "tony": {
+      "sprite": "assets/sprites/majima.png",
+      "emoji": "",
+      "type": "bot",
+      "displayName": "Tony",
+      "hatStyle": "",
+      "dialogue": {
+        "enter": "Tony tá dentro.",
+        "raise": "Apertei.",
+        "fold": "Saio dessa.",
+        "call": "Vai.",
+        "win": "Pegou bem.",
+        "lose": "Vish.",
+        "taunt": [
+          "Pegou bem, hein.",
+          "Tony não brinca em serviço.",
+          "Da próxima, blefa com mais convicção.",
+          "Anota aí: respeita o Tony."
+        ]
+      }
+    },
+    "sal": {
+      "sprite": "assets/sprites/sal.png",
+      "emoji": "",
+      "type": "bot",
+      "displayName": "Sal",
+      "hatStyle": "bald",
+      "dialogue": {
+        "enter": "Sal aqui. Boa noite.",
+        "raise": "Subo.",
+        "fold": "Não compro.",
+        "call": "Pago.",
+        "win": "Salzinho.",
+        "lose": "Meh.",
+        "taunt": [
+          "Salzinho de leve.",
+          "Tava cantada essa.",
+          "Boa noite, parceiro. Pra mim, claro.",
+          "Já tava no bolso antes do river."
+        ]
+      }
+    },
+    "you": {
+      "sprite": "assets/sprites/james.png",
+      "emoji": "🕵️",
+      "type": "bot",
+      "displayName": "You",
+      "hatStyle": "hat"
+    },
+    "croupier-bald": {
+      "sprite": "assets/sprites/croupier1.png",
+      "emoji": "👨‍🦲",
+      "type": "croupier",
+      "displayName": "Croupier",
+      "hatStyle": "bald",
+      "dialogue": {
+        "idle": "Apostas abertas. Pensa rápido.",
+        "yourTurn": "Sua vez, eu tomaria cuidado se fosse você...",
+        "handWon": "Bela jogada. Ainda tem fôlego pra mais?",
+        "handLost": "Cidade dura. Pega o que sobrou e respira."
+      }
+    },
+    "croupier-hat": {
+      "sprite": "assets/sprites/croupier2.png",
+      "emoji": "🎩",
+      "type": "croupier",
+      "displayName": "Croupier",
+      "hatStyle": "hat",
+      "dialogue": {
+        "idle": "Apostas abertas. Anda logo bonitão, eu não tenho o dia todo.",
+        "yourTurn": "Sua vez, eu tomaria cuidado se fosse você...",
+        "handWon": "Bela jogada. Ainda tem fôlego pra mais?",
+        "handLost": "Cidade dura. Pega o que sobrou e respira."
+      }
+    },
+    "croupier-hard": {
+      "sprite": "assets/sprites/croupier3.png",
+      "emoji": "🎩",
+      "type": "croupier",
+      "displayName": "Croupier",
+      "hatStyle": "hat",
+      "dialogue": {
+        "idle": "Apostas abertas. Pensa rápido.",
+        "yourTurn": "Sua vez, eu tomaria cuidado se fosse você...",
+        "handWon": "Bela jogada. Ainda tem fôlego pra mais?",
+        "handLost": "Cidade dura. Pega o que sobrou e respira."
+      }
+    }
+  }
+}

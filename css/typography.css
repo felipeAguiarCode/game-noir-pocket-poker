@@ -1,0 +1,46 @@
+.title-deco {
+  font-family: var(--font);
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--light-2);
+  text-shadow: 3px 3px 0 var(--black), 0 0 14px rgba(239, 248, 163, 0.20);
+}
+
+.title-deco--xl {
+  font-size: 36px;
+  line-height: 0.92;
+  letter-spacing: 5px;
+}
+
+.title-deco--lg {
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+
+.label-deco {
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--black);
+}
+
+.subtitle-deco {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--light-3);
+  font-weight: 900;
+  text-shadow: 1px 1px 0 var(--black);
+  text-transform: uppercase;
+}
+
+.text-body {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  color: var(--ink-1);
+}
+
+.text-small {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}

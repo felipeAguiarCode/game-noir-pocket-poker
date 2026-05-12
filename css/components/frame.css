@@ -1,0 +1,121 @@
+.frame {
+  position: relative;
+  border: 3px solid var(--line);
+  background: linear-gradient(180deg, var(--ink-1), #061910 55%, #04130d);
+  box-shadow:
+    0 0 0 3px var(--black),
+    inset 0 0 0 2px rgba(239, 248, 163, 0.20),
+    0 0 28px rgba(0, 0, 0, 0.65);
+  padding: 16px;
+}
+
+.frame--inner {
+  border: 3px solid var(--line);
+  background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
+  box-shadow: var(--shadow-hard), inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+  padding: 12px;
+  position: relative;
+}
+
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 3px double var(--line);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.corner--tl { top: -3px; left: -3px; border-right: 0; border-bottom: 0; }
+.corner--tr { top: -3px; right: -3px; border-left: 0; border-bottom: 0; }
+.corner--bl { bottom: -3px; left: -3px; border-right: 0; border-top: 0; }
+.corner--br { bottom: -3px; right: -3px; border-left: 0; border-top: 0; }
+
+.cornered {
+  position: relative;
+}
+
+.cornered > .corner--tl,
+.cornered > .corner--tr,
+.cornered > .corner--bl,
+.cornered > .corner--br {
+  display: block;
+}
+
+.deco-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--soft);
+  font-size: 16px;
+  margin: 6px 0;
+  font-weight: 900;
+}
+
+.deco-divider::before,
+.deco-divider::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  box-shadow: 0 4px 0 var(--soft);
+}
+
+.deco-suit-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: var(--soft);
+  font-size: 18px;
+  font-weight: 900;
+  padding: 4px 0;
+  user-select: none;
+  text-shadow: 2px 2px 0 var(--black);
+}
+
+.deco-suit-band--lg {
+  font-size: 24px;
+  gap: 24px;
+}
+
+.deco-flourish {
+  text-align: center;
+  font-size: 14px;
+  color: var(--soft);
+  letter-spacing: 6px;
+  font-weight: 900;
+  text-shadow: 1px 1px 0 var(--black);
+  padding: 4px 0;
+}
+
+.deco-banner {
+  position: relative;
+  display: inline-block;
+  padding: 6px 22px;
+  border: 3px solid var(--line);
+  background: var(--light-2);
+  color: var(--ink-1);
+  font-family: var(--font);
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 14px;
+  box-shadow: var(--shadow-hard);
+}
+
+.deco-banner::before,
+.deco-banner::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--line);
+  background: var(--light-2);
+  transform: translateY(-50%) rotate(45deg);
+  box-shadow: var(--shadow-soft);
+}
+.deco-banner::before { left: -10px; }
+.deco-banner::after { right: -10px; }

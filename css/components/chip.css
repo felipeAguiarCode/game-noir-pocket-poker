@@ -1,0 +1,139 @@
+.chip {
+  --chip-size: 36px;
+  --chip-edge: var(--ink-2);
+  --chip-face: var(--light-1);
+  --chip-text: var(--ink-1);
+  --chip-accent: var(--ink-3);
+  width: var(--chip-size);
+  height: var(--chip-size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: var(--chip-text);
+  background: var(--chip-face);
+  border: 2px solid var(--chip-edge);
+  box-shadow: 2px 2px 0 var(--black);
+  position: relative;
+  user-select: none;
+}
+
+/* Notched outer ring: 8 dark wedges on the rim */
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--chip-edge) 0 11.25deg, transparent 11.25deg 33.75deg,
+    var(--chip-edge) 33.75deg 56.25deg, transparent 56.25deg 78.75deg,
+    var(--chip-edge) 78.75deg 101.25deg, transparent 101.25deg 123.75deg,
+    var(--chip-edge) 123.75deg 146.25deg, transparent 146.25deg 168.75deg,
+    var(--chip-edge) 168.75deg 191.25deg, transparent 191.25deg 213.75deg,
+    var(--chip-edge) 213.75deg 236.25deg, transparent 236.25deg 258.75deg,
+    var(--chip-edge) 258.75deg 281.25deg, transparent 281.25deg 303.75deg,
+    var(--chip-edge) 303.75deg 326.25deg, transparent 326.25deg 348.75deg,
+    var(--chip-edge) 348.75deg 360deg
+  );
+  -webkit-mask: radial-gradient(circle, transparent 64%, black 66%);
+          mask: radial-gradient(circle, transparent 64%, black 66%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Inner accent ring */
+.chip::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--chip-accent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.chip > * {
+  position: relative;
+  z-index: 1;
+}
+
+.chip--sm {
+  --chip-size: 28px;
+  font-size: 10px;
+  border-width: 2px;
+}
+.chip--sm::after { inset: 4px; }
+
+.chip--md {
+  --chip-size: 36px;
+}
+
+.chip--lg {
+  --chip-size: 46px;
+  font-size: 14px;
+}
+.chip--lg::after { inset: 7px; }
+
+/* Denomination color variants */
+.chip[data-denom="1"] {
+  --chip-face: var(--light-1);
+  --chip-text: var(--ink-1);
+  --chip-edge: var(--ink-2);
+  --chip-accent: var(--ink-3);
+}
+.chip[data-denom="5"] {
+  --chip-face: var(--light-2);
+  --chip-text: var(--ink-1);
+  --chip-edge: var(--ink-2);
+  --chip-accent: var(--ink-3);
+}
+.chip[data-denom="25"] {
+  --chip-face: var(--light-3);
+  --chip-text: var(--ink-1);
+  --chip-edge: var(--ink-2);
+  --chip-accent: var(--ink-2);
+}
+.chip[data-denom="100"] {
+  --chip-face: var(--ink-3);
+  --chip-text: var(--light-1);
+  --chip-edge: var(--line);
+  --chip-accent: var(--light-3);
+}
+.chip[data-denom="500"] {
+  --chip-face: var(--ink-2);
+  --chip-text: var(--light-2);
+  --chip-edge: var(--line);
+  --chip-accent: var(--light-2);
+}
+.chip[data-denom="1000"] {
+  --chip-face: var(--ink-1);
+  --chip-text: var(--light-1);
+  --chip-edge: var(--line);
+  --chip-accent: var(--light-2);
+}
+
+.chip-stack {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  padding-left: 14px;
+}
+
+.chip-stack > .chip {
+  margin-left: -16px;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
+}
+
+.chip-stack > .chip:first-child {
+  margin-left: 0;
+}
+
+.chip-fly {
+  position: absolute;
+  pointer-events: none;
+  z-index: 30;
+  transition: transform 600ms cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}

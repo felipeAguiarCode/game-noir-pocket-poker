@@ -1,0 +1,165 @@
+.poker-table {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 375 / 376;
+  background-image: url('../../assets/sprites/horizontal_board.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  padding: 0;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.poker-table__seat {
+  position: absolute;
+}
+
+.poker-table__seat--top {
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.poker-table__seat--left {
+  top: 10%;
+  left: 4%;
+}
+
+.poker-table__seat--right {
+  top: 10%;
+  right: 4%;
+}
+
+.poker-table__community {
+  position: absolute;
+  top: 68%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: calc(100% - 50px);
+  max-width: 340px;
+}
+
+.poker-table__community .card {
+  --card-w: clamp(36px, 9vw, 80px);
+  --card-h: calc(var(--card-w) * 1.4);
+}
+
+.poker-table__community .card__rank {
+  font-size: calc(var(--card-w) * 0.30);
+}
+
+.poker-table__community .card__suit {
+  font-size: calc(var(--card-w) * 0.36);
+  margin-top: calc(var(--card-w) * 0.05);
+}
+
+@media (max-width: 600px) {
+  .poker-table__community {
+    max-width: 90%;
+  }
+  .poker-table__community .card {
+    --card-w: clamp(46px, 12vw, 72px);
+  }
+}
+
+.poker-table__blind-chip {
+  position: absolute;
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--ink-1);
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.18);
+  padding: 4px 9px;
+  background: var(--light-2);
+  border: 3px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--black), inset 0 0 0 2px rgba(0,0,0,0.18);
+  z-index: 3;
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
+.poker-table__blind-chip::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: -3px;
+  bottom: -3px;
+  border-radius: inherit;
+  border: 2px dashed rgba(0,0,0,0.35);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.poker-table__blind-chip--top,
+.poker-table__blind-chip--left,
+.poker-table__blind-chip--right {
+  top: auto;
+  left: auto;
+  bottom: -8px;
+  right: -10px;
+  transform: none;
+}
+.poker-table__blind-chip--bottom { bottom: 124px; left: 50%; transform: translateX(-50%); }
+
+.poker-table--oval {
+  border-radius: 46% / 22%;
+}
+
+.poker-table--rect {
+  border-radius: var(--radius-lg);
+}
+
+.poker-table--mini {
+  min-height: 200px;
+  border-radius: 50% / 36%;
+  padding: 12px;
+}
+
+/* Player hole-cards slot — sits inside the felt, near the YOU seat */
+
+.poker-table__you-hand {
+  position: absolute;
+  bottom: -6%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.poker-table__you-hand-cards {
+  display: flex;
+  gap: 14px;
+  pointer-events: auto;
+}
+
+.poker-table__you-hand .card {
+  --card-w: clamp(54px, 16vw, 120px);
+  --card-h: calc(var(--card-w) * 1.4);
+}
+
+.poker-table__you-hand .card__rank {
+  font-size: calc(var(--card-w) * 0.40);
+}
+
+.poker-table__you-hand .card__suit {
+  font-size: calc(var(--card-w) * 0.46);
+  margin-top: calc(var(--card-w) * 0.07);
+}
+
+.poker-table__you-hand--folded .poker-table__you-hand-cards {
+  opacity: 0.42;
+  filter: grayscale(0.6);
+}

@@ -1,0 +1,34 @@
+.toast {
+  pointer-events: auto;
+  min-width: 220px;
+  max-width: 92vw;
+  border: 3px solid var(--line);
+  background: var(--ink-1);
+  color: var(--light-1);
+  padding: 8px 14px;
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-hard);
+  text-align: center;
+  animation: toast-in 2800ms ease-out both;
+}
+
+.toast--success {
+  background: var(--ink-3);
+  border-color: var(--light-1);
+}
+
+.toast--warn {
+  background: #4d3c12;
+  border-color: var(--light-2);
+}
+
+.toast--reward {
+  background: var(--ink-1);
+  color: var(--light-1);
+  border-color: var(--light-1);
+  letter-spacing: 1.5px;
+}

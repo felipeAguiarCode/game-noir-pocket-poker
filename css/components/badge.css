@@ -1,0 +1,30 @@
+.badge {
+  display: inline-block;
+  border: 2px solid var(--ink-1);
+  background: var(--light-2);
+  color: var(--ink-1);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.badge--hot {
+  background: var(--ink-3);
+  color: var(--light-2);
+}
+
+.badge--locked {
+  background: var(--light-4);
+  color: #5e7137;
+  border-color: var(--soft);
+  box-shadow: none;
+}
+
+.badge--vip {
+  background: var(--ink-1);
+  color: var(--light-1);
+  border-color: var(--light-1);
+}

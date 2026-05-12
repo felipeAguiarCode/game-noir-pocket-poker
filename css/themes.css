@@ -1,0 +1,55 @@
+body.card-back-default .card.card--back {
+  background: repeating-linear-gradient(45deg, var(--light-2) 0 4px, var(--ink-4) 4px 8px);
+}
+body.card-back-default .card.card--back::after { content: "✦"; }
+
+body.card-back-trevo .card.card--back {
+  background:
+    radial-gradient(circle at 50% 50%, var(--light-1) 0 6px, transparent 7px),
+    repeating-linear-gradient(0deg, var(--ink-3) 0 6px, var(--ink-2) 6px 12px);
+}
+body.card-back-trevo .card.card--back::after {
+  content: "☘";
+  color: var(--ink-1);
+  text-shadow: 2px 2px 0 var(--light-1);
+}
+
+body.card-back-smoke .card.card--back {
+  background:
+    repeating-linear-gradient(135deg, var(--ink-3) 0 6px, var(--ink-2) 6px 12px),
+    radial-gradient(circle at 70% 30%, rgba(239, 248, 163, 0.2), transparent 60%);
+}
+body.card-back-smoke .card.card--back::after {
+  content: "~";
+  color: var(--light-3);
+  text-shadow: 1px 1px 0 var(--black);
+  font-size: 28px;
+}
+
+body.frame-default .frame--inner,
+body.frame-default .hudbox {
+  border-color: var(--line);
+}
+
+body.frame-neon-green .frame--inner,
+body.frame-neon-green .hudbox,
+body.frame-neon-green .opponent,
+body.frame-neon-green .screen-table__pot-display {
+  border-color: var(--light-1);
+  box-shadow:
+    var(--shadow-inset-light),
+    var(--shadow-hard),
+    0 0 12px rgba(239, 248, 163, 0.25);
+}
+
+body.portrait-fedora .portrait--hat::after {
+  background: var(--ink-1);
+  border-color: var(--light-1);
+  width: 32px;
+  height: 22px;
+}
+body.portrait-fedora .portrait--hat::before {
+  background: var(--ink-1);
+  border-color: var(--light-1);
+  height: 11px;
+}

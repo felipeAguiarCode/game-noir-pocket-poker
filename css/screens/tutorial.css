@@ -1,0 +1,61 @@
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(3, 13, 9, 0.78);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: auto;
+}
+
+.tutorial-overlay--top { align-items: flex-start; }
+.tutorial-overlay--center { align-items: center; }
+
+.tutorial-box {
+  position: relative;
+  max-width: 380px;
+  width: 100%;
+  border: 3px solid var(--line);
+  background: var(--ink-1);
+  color: var(--light-2);
+  padding: 16px 16px 14px;
+  box-shadow: var(--shadow-deep);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tutorial-box .corner { display: block; }
+
+.tutorial-box__title {
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--light-1);
+  text-shadow: 2px 2px 0 var(--black);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tutorial-box__title::before {
+  content: "✦";
+  color: var(--soft);
+}
+
+.tutorial-box__body {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--light-2);
+}
+
+.tutorial-box__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}

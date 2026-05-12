@@ -1,0 +1,298 @@
+.portrait {
+  --portrait-size: 64px;
+  width: var(--portrait-size);
+  height: var(--portrait-size);
+  border: 3px solid var(--ink-2);
+  background:
+    radial-gradient(circle at 50% 42%, var(--light-3) 0 16px, transparent 17px),
+    linear-gradient(180deg, transparent 0 47%, var(--ink-4) 48%);
+  position: relative;
+  box-shadow:
+    inset 0 0 0 2px var(--light-3),
+    var(--shadow-hard);
+}
+
+.portrait--lg { --portrait-size: 88px; }
+.portrait--xl { --portrait-size: 108px; }
+.portrait--sm { --portrait-size: 48px; }
+
+.portrait--hat::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  top: 18%;
+  width: 84%;
+  height: 14%;
+  border-radius: 999px;
+  background: var(--black);
+  border: 2px solid var(--light-3);
+}
+
+.portrait--hat::after {
+  content: "";
+  position: absolute;
+  left: 28%;
+  top: -8%;
+  width: 44%;
+  height: 28%;
+  border-radius: 38% 38% 6% 6%;
+  background: var(--black);
+  border: 2px solid var(--light-3);
+}
+
+.portrait--bald::before {
+  content: "•  •";
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  color: var(--black);
+  font-weight: 900;
+  font-size: 14px;
+}
+.portrait--bald::after {
+  content: "—";
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translateX(-50%);
+  color: var(--black);
+  font-weight: 900;
+}
+
+.portrait--cigar .portrait__cigar,
+.portrait--cigar::before {
+  /* small cigar tip handled separately if needed */
+}
+
+/* ============ Asset layers (sprite img / emoji fallback) ============
+   When the portrait carries a character id, the CSS shapes are replaced
+   by either a pixel-art <img> or an emoji <span>. The legacy ::before /
+   ::after shapes still exist as a 3rd-level fallback for portraits drawn
+   without a character (e.g. cosmetics referencing only 'hat'/'bald'). */
+
+.portrait--asset {
+  background: var(--ink-3);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset 0 0 0 2px var(--ink-4),
+    var(--shadow-hard);
+}
+
+.portrait--asset::before,
+.portrait--asset::after {
+  content: none;
+}
+
+.portrait__sprite {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: block;
+}
+
+.portrait__emoji {
+  font-size: calc(var(--portrait-size) * 0.62);
+  line-height: 1;
+  filter: grayscale(0.55) sepia(0.25) hue-rotate(50deg) saturate(0.85);
+  text-shadow: 1px 1px 0 var(--black);
+  user-select: none;
+}
+
+/* Ptag avatar (smaller, on-table seat marker) */
+
+.ptag__avatar--asset {
+  background: var(--ink-2);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.ptag__avatar--asset::before,
+.ptag__avatar--asset::after {
+  content: none;
+}
+
+.ptag__avatar--asset .portrait__sprite,
+.ptag__avatar--asset .portrait__emoji {
+  pointer-events: none;
+}
+
+.ptag__avatar--asset .portrait__emoji {
+  font-size: 38px;
+}
+
+.portrait-frame {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.portrait-frame__name {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 0 var(--black);
+}
+
+/* ============ PTAG (player seat marker) ============ */
+
+.ptag {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 72px;
+  user-select: none;
+}
+
+.ptag__avatar {
+  width: 56px;
+  height: 64px;
+  border: 3px solid var(--line);
+  background:
+    radial-gradient(circle at 50% 30%, var(--light-3) 0 9px, transparent 10px),
+    linear-gradient(180deg, transparent 0 45%, var(--ink-5) 46%);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+}
+
+.ptag__avatar--hat::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  top: 16%;
+  width: 72%;
+  height: 14%;
+  background: var(--black);
+  border-radius: 999px;
+}
+.ptag__avatar--hat::after {
+  content: "";
+  position: absolute;
+  left: 28%;
+  top: -10%;
+  width: 44%;
+  height: 28%;
+  background: var(--black);
+  border-radius: 38% 38% 6% 6%;
+}
+
+.ptag__avatar--bald::before {
+  content: "• •";
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  color: var(--black);
+  font-weight: 900;
+  font-size: 10px;
+}
+
+.ptag__plate {
+  min-width: 72px;
+  padding: 4px 8px;
+  border: 3px solid var(--line);
+  background: var(--ink-1);
+  color: var(--light-1);
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 11px;
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: var(--shadow-hard);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ptag__plate-name {
+  display: block;
+  font-size: 11px;
+}
+
+.ptag__plate-chips {
+  display: block;
+  font-size: 12px;
+  margin-top: 1px;
+  color: var(--light-1);
+  letter-spacing: 0;
+}
+
+.ptag__plate--light {
+  background: var(--light-2);
+  color: var(--ink-1);
+}
+
+.ptag__plate--light .ptag__plate-chips { color: var(--ink-1); }
+
+.ptag--active .ptag__plate {
+  animation: pulse-border 1100ms ease-in-out infinite;
+  border-color: var(--light-1);
+}
+
+.ptag--folded {
+  opacity: 0.35;
+  filter: grayscale(0.7);
+}
+
+.ptag--winner .ptag__plate {
+  animation: shake-win 400ms ease-out;
+  background: var(--light-2);
+  color: var(--ink-1);
+  border-color: var(--light-1);
+}
+.ptag--winner .ptag__plate .ptag__plate-chips { color: var(--ink-1); }
+
+.ptag--loser {
+  animation: dim-loser 600ms forwards;
+}
+
+.ptag__bet {
+  position: absolute;
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 12px;
+  color: var(--light-1);
+  text-shadow: 2px 2px 0 var(--black);
+  padding: 2px 6px;
+  background: var(--ink-2);
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.ptag__dealer-pip {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px double var(--line);
+  border-radius: 50%;
+  background: var(--light-2);
+  color: var(--ink-1);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: var(--shadow-soft);
+}
+
+.ptag__cards-mini {
+  position: absolute;
+  display: flex;
+  gap: 2px;
+}
+
+.ptag__cards-mini .card {
+  --card-w: 20px;
+  --card-h: 28px;
+  font-size: 9px;
+  border-width: 2px;
+}
+.ptag__cards-mini .card__rank { font-size: 8px; }
+.ptag__cards-mini .card__suit { font-size: 10px; }

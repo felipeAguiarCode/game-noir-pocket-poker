@@ -1,0 +1,30 @@
+.menu-list {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+}
+
+.menu-list .btn {
+  width: 100%;
+  min-height: 52px;
+  font-size: 16px;
+  letter-spacing: 2px;
+}
+
+.menu-list .btn[data-locked="true"] {
+  position: relative;
+  background: var(--light-4);
+  color: #5e7137;
+  border-color: var(--soft);
+  box-shadow: none;
+}
+
+.menu-list .btn[data-locked="true"]::after {
+  content: "🔒";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+}
