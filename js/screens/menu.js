@@ -34,30 +34,7 @@ export function createMenuScreen({ store }) {
         renderIconButton({ icon: '$', label: 'Loja', onClick: () => navigate('/shop') })
       ]),
 
-      el('div', { class: 'screen-menu__top-band' }, [
-        el('span', {}, ['♠ ♥']),
-        el('span', {}, ['']),
-        el('span', {}, ['♣ ♦'])
-      ]),
-      el('div', { class: 'screen-menu__crown' }, ['◆ ✦ ◆']),
-
-      el('div', { class: 'screen-menu__hero' }, [
-        el('span', { class: 'screen-menu__hero-sign' }, ['SPEAKEASY']),
-        el('div', { class: 'screen-menu__door' }),
-        el('div', { class: 'screen-menu__silhouette' }),
-        el('div', { class: 'screen-menu__lamp screen-menu__lamp--l' }),
-        el('div', { class: 'screen-menu__lamp screen-menu__lamp--r' })
-      ]),
-
-      el('div', { class: 'screen-menu__logo-frame' }, [
-        el('div', { class: 'screen-menu__logo-flank' }, ['◤', '◣']),
-        el('div', { class: 'screen-menu__logo' }, [
-          el('span', {}, ['POKER']),
-          el('span', {}, ['POCKET'])
-        ]),
-        el('div', { class: 'screen-menu__logo-flank' }, ['◥', '◢'])
-      ]),
-      el('div', { class: 'screen-menu__subtitle' }, ['◆ Speakeasy Edition ◆']),
+      el('h1', { class: 'screen-menu__title' }, ["1940's Poker Noir"]),
 
       el('div', { class: 'screen-menu__menu-list' }, [
         renderButton({
@@ -79,15 +56,6 @@ export function createMenuScreen({ store }) {
           block: true,
           onClick: () => navigate('/options')
         })
-      ]),
-
-      el('div', { class: 'screen-menu__car-scene' }),
-
-      el('div', { class: 'screen-menu__footer-suits' }, [
-        el('span', {}, ['♣']),
-        el('span', {}, ['♠']),
-        el('span', {}, ['♦']),
-        el('span', {}, ['♥'])
       ])
     ]);
     root.appendChild(screen);

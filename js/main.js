@@ -187,15 +187,23 @@ function buildFreeGameRoute(params) {
 function buildFreeTexas(chips) {
   const smallBlind = Math.max(1, Math.floor(chips / 100));
   const bigBlind = smallBlind * 2;
+  const opponentIds = pickRandomBots(2);
+  const opponents = opponentIds.map((spriteId) => {
+    const c = getCharacter(spriteId);
+    return {
+      name: c.displayName || spriteId,
+      chips,
+      archetype: 'cautious',
+      portrait: spriteId,
+      isRival: false
+    };
+  });
   return createTexasTableScreen({
     tableName: 'Modo Livre · Texas',
     smallBlind,
     bigBlind,
     playerChips: chips,
-    opponents: [
-      { name: 'Tony', chips, archetype: 'cautious', portrait: 'tony' },
-      { name: 'Sal', chips, archetype: 'cautious', portrait: 'sal' }
-    ],
+    opponents,
     rivalConfig: null,
     onFold: () => {},
     onHandEnd: () => {},

@@ -74,9 +74,50 @@ export function createOptionsScreen({ store }) {
           el('div', { class: 'option-row__label' }, ['Sobre']),
           el('div', { class: 'option-row__hint' }, ['Poker Pocket · Speakeasy Edition'])
         ])
+      ]),
+      el('div', { class: 'option-row cornered' }, [
+        el('i', { class: 'corner corner--tl' }),
+        el('i', { class: 'corner corner--tr' }),
+        el('i', { class: 'corner corner--bl' }),
+        el('i', { class: 'corner corner--br' }),
+        el('div', {}, [
+          el('div', { class: 'option-row__label' }, ['Sobre o criador']),
+          el('div', { class: 'option-row__hint' }, ['Quem fez este jogo'])
+        ]),
+        renderButton({
+          label: 'Ver',
+          variant: 'dark',
+          onClick: showAboutCreator
+        })
       ])
     ]);
     root.appendChild(screen);
+  }
+
+  function showAboutCreator() {
+    const body = el('div', { class: 'about-creator' }, [
+      el('div', { class: 'about-creator__name' }, ['Felipe Aguiar']),
+      el('div', { class: 'about-creator__role' }, ['Desenvolvedor & designer']),
+      el('div', { class: 'about-creator__links' }, [
+        el('a', {
+          href: 'https://www.linkedin.com/in/felipeaguiar-exe/',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          class: 'about-creator__link'
+        }, ['LinkedIn ↗']),
+        el('a', {
+          href: 'https://github.com/felipeAguiarCode',
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          class: 'about-creator__link'
+        }, ['GitHub ↗'])
+      ])
+    ]);
+    showModal({
+      title: 'Sobre o criador',
+      body,
+      actions: [{ label: 'Fechar', variant: 'dark' }]
+    });
   }
 
   function confirmReset() {
